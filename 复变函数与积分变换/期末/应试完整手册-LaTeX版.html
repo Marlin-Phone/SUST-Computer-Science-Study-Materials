@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复变函数 · 应试完整手册（LaTeX 详解版）</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], tags: 'none' },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root{--ink:#1f2733;--sub:#5a6577;--line:#e6e9f0;--bg:#f4f6fa;--card:#fff;
+    --blue:#2563eb;--blueBg:#eef4ff;--red:#c0392b;--redBg:#fdecea;
+    --org:#b45309;--orgBg:#fff4e5;--grn:#128753;--grnBg:#eafaf0;--pur:#7c3aed;--purBg:#f3eeff;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 90px;}
+  header.top{background:linear-gradient(135deg,#16203a,#2b3a55);color:#fff;border-radius:14px;padding:30px 26px;margin-bottom:14px;}
+  header.top h1{margin:0 0 8px;font-size:25px;}
+  header.top p{margin:0;color:#c7d0dd;font-size:13.5px;}
+  .cdnnote{background:#fff8ec;border:1px solid #f2dfb8;border-radius:8px;padding:8px 14px;font-size:13px;color:#7a5b1e;margin-bottom:16px;}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:20px;}
+  nav.toc h2{margin:0 0 10px;font-size:17px;border:none;padding:0;}
+  nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px;}
+  nav.toc li{margin:3px 0;font-size:13.5px;}
+  nav.toc a{color:var(--blue);text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+  .part{margin:26px 0 6px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(90deg,#2b3a55,#4a5a7a);border-radius:8px;padding:7px 16px;}
+  section.pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:20px;}
+  section.pt>h2{font-size:19.5px;margin:0 0 4px;padding:0 0 8px;border-bottom:2px solid #2b3a55;}
+  .src{font-size:12.5px;color:var(--sub);margin:0 0 14px;}
+  .src b{color:var(--org);}
+  h4{font-size:15px;margin:18px 0 8px;display:flex;align-items:center;gap:8px;}
+  h4 .ic{display:inline-block;width:22px;text-align:center;}
+  .formula{background:var(--blueBg);border:1px solid #bcd0f7;border-left:5px solid var(--blue);border-radius:8px;padding:12px 15px;margin:6px 0 4px;font-size:14.5px;}
+  .formula .fl{display:block;margin:3px 0;}
+  .pn{color:var(--blue);}
+  .pit{background:var(--orgBg);border:1px solid #f0d3a0;border-left:5px solid var(--org);border-radius:8px;padding:10px 15px;margin:6px 0;}
+  .pit ul{margin:4px 0;padding-left:20px;}
+  .pit li{margin:3px 0;font-size:14px;}
+  .mn{background:var(--purBg);border:1px solid #d6c5f5;border-left:5px solid var(--pur);border-radius:8px;padding:8px 15px;margin:8px 0;font-size:14.5px;}
+  .ex{background:var(--grnBg);border:1px solid #bfe6cd;border-radius:10px;padding:14px 16px;margin:12px 0;}
+  .ex .q{font-weight:600;color:#0b5f3b;margin-bottom:6px;}
+  .ex .sol{font-size:14.5px;}
+  .ex .sol ol{margin:4px 0;padding-left:22px;}
+  .ex .sol li{margin:4px 0;}
+  .ans{display:inline-block;background:#0b5f3b;color:#fff;border-radius:4px;padding:0 8px;font-weight:600;font-size:13px;margin-left:6px;}
+  .steps{margin:6px 0;padding-left:0;list-style:none;counter-reset:st;}
+  .steps li{position:relative;margin:6px 0 6px 32px;padding-left:4px;font-size:14.5px;}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:-32px;top:1px;width:22px;height:22px;line-height:22px;text-align:center;background:#2b3a55;color:#fff;border-radius:50%;font-size:12.5px;font-weight:600;}
+  .hl{background:#fff2b8;padding:0 3px;border-radius:3px;font-weight:600;}
+  @media(max-width:720px){nav.toc ol{columns:1;}}
+  @media print{body{background:#fff;}.wrap{max-width:none;padding:0;}section.pt{border:none;page-break-inside:avoid;}}
+  .ex .sol .r{color:#0b5f3b;font-weight:600;}
+  .warn2{background:var(--redBg);border:1px solid #f2c2bd;border-left:5px solid var(--red);border-radius:8px;padding:8px 14px;margin:8px 0;font-size:13.5px;}
+  table.tx{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;}
+  table.tx th,table.tx td{border:1px solid var(--line);padding:5px 8px;text-align:center;}
+  table.tx th{background:#eef1f7;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>复变函数与积分变换 · 应试完整手册</h1>
+  <p>6 套期末真题逐题拆解 | 21 个考点分 7 大板块 | 每个考点：定义 → 全部公式 → 分步详解（含为什么）→ 坑点 → 口诀 → 多道经典例题</p>
+</header>
+
+<div class="cdnnote">⚙️ 数学公式由 MathJax + LaTeX 渲染，首次打开需联网；刷新可确保公式显示正常。</div>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#map">第 0 部分 · 应试地图</a></li>
+    <li><a href="#p1">1 复数表示与运算</a></li>
+    <li><a href="#p2">2 复数几何·曲线·区域</a></li>
+    <li><a href="#p3">3 幂·开方·主值</a></li>
+    <li><a href="#p4">4 复对数 Ln 与一般幂</a></li>
+    <li><a href="#p5">5 初等复变函数性质</a></li>
+    <li><a href="#p6">6 极限与连续</a></li>
+    <li><a href="#p7">7 可导与解析概念</a></li>
+    <li><a href="#p8">8 C-R 方程·判断可导/解析</a></li>
+    <li><a href="#p9">9 调和函数求解析函数</a></li>
+    <li><a href="#p10">10 复级数敛散性</a></li>
+    <li><a href="#p11">11 幂级数收敛半径与收敛域</a></li>
+    <li><a href="#p12">12 奇点分类与判定</a></li>
+    <li><a href="#p13">13 留数的计算</a></li>
+    <li><a href="#p14">14 Cauchy 积分定理·复合闭路·原函数</a></li>
+    <li><a href="#p15">15 Cauchy 积分公式与高阶导数</a></li>
+    <li><a href="#p16">16 留数定理与无穷远点留数</a></li>
+    <li><a href="#p17">17 路径积分（参数化法）</a></li>
+    <li><a href="#p18">18 广义积分（留数法）</a></li>
+    <li><a href="#p19">19 泰勒级数展开</a></li>
+    <li><a href="#p20">20 洛朗级数展开</a></li>
+    <li><a href="#p21">21 拉普拉斯变换解微分方程</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 应试地图 ============ -->
+<section class="pt" id="map">
+  <h2>第 0 部分 · 应试地图</h2>
+  <p class="src">总结六套卷的共性与抓分策略，先看地图再逐坑啃。</p>
+  <h4><span class="ic">🧭</span>分值结构（满分 100，各套高度一致）</h4>
+  <table class="tx">
+    <tr><th>题型</th><th>题量</th><th>分值</th><th>覆盖考点</th></tr>
+    <tr><td>一、填空</td><td>5×3</td><td>15</td><td>复数运算/幂/开方/对数/级数/积分</td></tr>
+    <tr><td>二、选择</td><td>5×3</td><td>15</td><td>概念/解析区域/奇点/收敛域/初等函数</td></tr>
+    <tr><td>三、判断</td><td>1</td><td>6–8</td><td>C-R 判可导/解析，或判极限</td></tr>
+    <tr><td>四、求解析函数</td><td>1</td><td>6–8</td><td>调和函数→解析函数</td></tr>
+    <tr><td>五、求留数</td><td>1</td><td>5–8</td><td>留数</td></tr>
+    <tr><td>六、计算积分</td><td>5</td><td>25–30</td><td>Cauchy/高阶导数/路径/留数定理/广义积分</td></tr>
+    <tr><td>七、级数展开</td><td>3</td><td>15–18</td><td>泰勒 + 两道洛朗</td></tr>
+    <tr><td>八、拉氏变换</td><td>1</td><td>6–9</td><td>拉普拉斯解微分方程</td></tr>
+  </table>
+  <h4><span class="ic">🎯</span>抓分优先级（性价比从高到低）</h4>
+  <ol class="steps">
+    <li><b>拉普拉斯（约 8 分）</b>：六套全考、套路固定，务必拿满 —— 见考点 21。</li>
+    <li><b>大题四 调和函数求解析函数（约 8 分）</b>：固定两步（看给 u 还是 v→套公式→令 y=0）—— 见考点 9。</li>
+    <li><b>大题七 级数展开（约 15 分）</b>：几何级数一招通吃 —— 见考点 19、20。</li>
+    <li><b>大题六 积分（25–30 分）</b>：五小类模板 + 无穷远留数 —— 见考点 15–18。</li>
+    <li><b>填空/选择（30 分）</b>：基础但零散，靠考点 1–8、10–12 覆盖。</li>
+  </ol>
+</section>
+
+<div class="part">第一部分 · 复数与初等函数（填空/选择主力）</div>
+
+<!-- 考点1 -->
+<section class="pt" id="p1">
+  <h2>考点 1 · 复数的表示与四则运算</h2>
+  <p class="src">依据：19-20 填1｜20-21 填1｜23-24A 填1｜24-25 填1｜25-26 填1（几乎每套填空第1题）</p>
+  <h4><span class="ic">📌</span>定义与五种表示</h4>
+  <div class="formula">
+    <span class="fl">代数式 $z=x+iy$；三角式 $z=r(\cos\theta+i\sin\theta)$；指数式 $z=re^{i\theta}$。</span>
+    <span class="fl">模 $r=|z|=\sqrt{x^2+y^2}$；辐角 $\theta=\arg z$（主值区间 $(-\pi,\pi]$）；实部 $x=\operatorname{Re}z$，虚部 $y=\operatorname{Im}z$。</span>
+    <span class="fl">共轭 $\bar z=x-iy$；$z\bar z=|z|^2$；$\operatorname{Re}z=\frac{z+\bar z}{2}$，$\operatorname{Im}z=\frac{z-\bar z}{2i}$。</span>
+  </div>
+  <h4><span class="ic">📌</span>运算公式</h4>
+  <div class="formula">
+    <span class="fl">乘：$z_1z_2=r_1r_2\,e^{i(\theta_1+\theta_2)}$（模相乘、角相加）。</span>
+    <span class="fl">除：$\dfrac{z_1}{z_2}=\dfrac{r_1}{r_2}e^{i(\theta_1-\theta_2)}$（模相除、角相减）。</span>
+    <span class="fl">欧拉：$e^{i\theta}=\cos\theta+i\sin\theta$；<b>棣莫弗</b> $(\cos\theta+i\sin\theta)^{n}=\cos n\theta+i\sin n\theta$。</span>
+    <span class="fl">性质：$|z_1z_2|=|z_1||z_2|$；$|z_1/z_2|=|z_1|/|z_2|$；$|\bar z|=|z|$；三角不等式 $|z_1+z_2|\le |z_1|+|z_2|$。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤（求三角式/指数式）</h4>
+  <ol class="steps">
+    <li>化成 $x+iy$，求模 $r$。</li>
+    <li>定辐角 $\theta$：第一象限 $\arctan(y/x)$；第二、三象限要 $\pm\pi$，务必看点在哪个象限。</li>
+    <li>代入目标形式；涉及 cos/sin 的幂用棣莫弗。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul>
+    <li>辐角主值区间是 $(-\pi,\pi]$，别写 $7\pi/4$ 而应写 $-\pi/4$。</li>
+    <li>$\operatorname{Re}$、$\operatorname{Im}$ 是<b>实数</b>，不是带 $i$ 的。</li>
+  </ul></div>
+  <h4><span class="ic">🪄</span>口诀</h4>
+  <div class="mn">乘除看辐角：<b>乘相加、除相减</b>；写角先看<b>象限</b>。</div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（20-21 填1 同型）把 $z$ 写成三角式。</div>
+    <div class="sol">若 $z=-1+i$：$r=\sqrt2$，$\arg z=\frac{3\pi}{4}$，故 $z=\sqrt2(\cos\frac{3\pi}{4}+i\sin\frac{3\pi}{4})$。</div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2：$z=1+i$ 的指数式。</div>
+    <div class="sol">$r=\sqrt2$，$\theta=\pi/4$，<span class="ans">$z=\sqrt2\,e^{i\pi/4}$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3：求 $\operatorname{Re}\left(\dfrac{1-i}{1+i}\right)$。</div>
+    <div class="sol">$\dfrac{1-i}{1+i}=\dfrac{(1-i)^2}{2}=\dfrac{-2i}{2}=-i$，<span class="ans">实部 $=0$</span>。</div>
+  </div>
+</section>
+
+<!-- 考点2 -->
+<section class="pt" id="p2">
+  <h2>考点 2 · 复数几何：曲线、区域、旋转伸缩</h2>
+  <p class="src">依据：19-20 选3（椭圆）｜20-21 填2（圆外部）、选1（旋转伸缩）｜23-24B 选1（旋转伸缩）｜23-24A 选1（直线）｜25-26 选1（旋转伸缩）</p>
+  <h4><span class="ic">📌</span>常见曲线/区域的复数方程</h4>
+  <div class="formula">
+    <span class="fl"><b>圆：</b>$|z-z_0|=R$；<b>圆内部/外部：</b>$|z-z_0|<R$，$|z+2i|>2$。</span>
+    <span class="fl"><b>椭圆：</b>$|z-z_1|+|z-z_2|=2a$（$2a$ 大于两焦点距）——例 $|z-2|+|z+2|=5$ 是以 $\pm2$ 为焦点、长半轴 $\frac52$ 的椭圆。</span>
+    <span class="fl"><b>直线/射线：</b>$\operatorname{Re}z=c$ 或 $\operatorname{Im}z=c$（平行坐标轴）；$|z-a|=|z-b|$（两点垂直平分线）；$\arg z=\theta$（射线）。</span>
+    <span class="fl"><b>几何变换：</b>乘 $e^{i\theta}$ = 逆时针旋转 $\theta$；乘 $r$ = 伸长 $r$ 倍；乘 $re^{i\theta}$ = 旋转+伸缩。</span>
+  </div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（23-24A 选1）$\operatorname{Re}(iz)=4$ 表示什么曲线？</div>
+    <div class="sol">$iz=i(x+iy)=-y+ix$，故 $\operatorname{Re}(iz)=-y=4\Rightarrow y=-4$，<span class="ans">直线</span>。</div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（23-24B 选1）把 $i$ 对应向量伸长 2 倍、再逆时针转 $\frac{\pi}{2}$ 得？</div>
+    <div class="sol">乘 $2e^{i\pi/2}=2i$：$2i\cdot i=2i^2=-2$，<span class="ans">$-2$</span>。</div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（20-21 填2）以 $-2i$ 为心、半径 2 的圆外部。</div>
+    <div class="sol"><span class="ans">$|z+2i|>2$</span></div>
+  </div>
+</section>
+
+<!-- 考点3 -->
+<section class="pt" id="p3">
+  <h2>考点 3 · 复数的幂、开方与主值</h2>
+  <p class="src">依据：19-20 填2｜20-21 填3｜23-24B 填2｜24-25 填2、填3｜25-26 填2、填3（几乎每套填空第2、3题）</p>
+  <h4><span class="ic">📌</span>公式（一切以 $e^{\ \cdot\ }$ 为核心）</h4>
+  <div class="formula">
+    <span class="fl"><b>整数幂：</b>$(re^{i\theta})^{n}=r^{n}e^{in\theta}$。</span>
+    <span class="fl"><b>一般幂（多值）：</b>$z^{\alpha}=e^{\alpha\,\operatorname{Ln}z}=e^{\alpha[\ln r+i(\theta+2k\pi)]}$，<span class="pn">主值取 $k=0$</span>。</span>
+    <span class="fl"><b>开 $n$ 次方（$n$ 个根）：</b>$z^{1/n}=\sqrt[n]{r}\,e^{i(\theta+2k\pi)/n}$，$k=0,1,\dots,n-1$。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤</h4>
+  <ol class="steps">
+    <li>底数化 $re^{i\theta}$（$\theta$ 取主值）。</li>
+    <li>代公式展开指数。</li>
+    <li>主值令 $k=0$；开方令 $k$ 从 0 取到 $n-1$，把 $n$ 个根写全。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul>
+    <li>指数含 $i$（如 $i^{i}$、$2^{1+i}$、$(1+i)^{i}$）<b>必须过 $\operatorname{Ln}$</b>，不能硬凑。</li>
+    <li>开方写 $n$ 个不同根，漏一个丢分。</li>
+  </ul></div>
+  <h4><span class="ic">🪄</span>口诀</h4>
+  <div class="mn">求幂先写 $re^{i\theta}$，主值把 $k$ 归零，开方从 0 数到 $n-1$。</div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（25-26 填2）求 $2^{1+i}$ 的主值。</div>
+    <div class="sol">$2^{1+i}=e^{(1+i)(\ln2+2k\pi i)}=2e^{-2k\pi}[\cos\ln2+i\sin\ln2]$，主值 $k=0$：<span class="ans">$2(\cos\ln2+i\sin\ln2)$</span>。</div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（25-26 填3）求 $(-1)$ 的 7 次方根（三角式）。</div>
+    <div class="sol">$-1=e^{i\pi}$，$(-1)^{1/7}=e^{i(\pi+2k\pi)/7}$，$k=0,\dots,6$：<span class="ans">$\cos\frac{(2k+1)\pi}{7}+i\sin\frac{(2k+1)\pi}{7}$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（24-25 填3）求 $8$ 的 6 次方根（指数式）。</div>
+    <div class="sol"><span class="ans">$\sqrt2\,e^{ik\pi/3}$，$k=0,1,2,3,4,5$</span></div>
+  </div>
+</section>
+
+<!-- 考点4 -->
+<section class="pt" id="p4">
+  <h2>考点 4 · 复对数 Ln 与一般幂</h2>
+  <p class="src">依据：19-20 填3｜23-24B 填3｜23-24A 填2｜选择「$\operatorname{Ln}$ 多值」20-21/24-25/25-26</p>
+  <h4><span class="ic">📌</span>公式</h4>
+  <div class="formula">
+    <span class="fl">多值：$\operatorname{Ln}z=\ln|z|+i(\arg z+2k\pi)$，$k\in\mathbb Z$。</span>
+    <span class="fl">主值：$\ln z=\ln|z|+i\arg z$（虚部 $\in(-\pi,\pi]$）。</span>
+    <span class="fl">特例：$\operatorname{Ln}1=2k\pi i$；$\operatorname{Ln}(-1)=(2k+1)\pi i$。</span>
+    <span class="fl">一般幂：$z^{\alpha}=e^{\alpha\operatorname{Ln}z}$；$i^{i}=e^{i\operatorname{Ln}i}=e^{-(\frac{\pi}{2}+2k\pi)}$（主值 $e^{-\pi/2}$）。</span>
+  </div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（19-20 填3）$\operatorname{Ln}(3+4i)$。</div>
+    <div class="sol"><span class="ans">$\ln5+i[\arctan\frac43+2k\pi]$，$k\in\mathbb Z$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（23-24B 填3）$\operatorname{Ln}1$。</div>
+    <div class="sol"><span class="ans">$2k\pi i$，$k\in\mathbb Z$</span></div>
+  </div>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>$\operatorname{Ln}$ 是多值、$\ln$ 是主值，选择题常考「谁多值谁单值」。</li></ul></div>
+</section>
+
+<!-- 考点5 -->
+<section class="pt" id="p5">
+  <h2>考点 5 · 初等复变函数的完整性质</h2>
+  <p class="src">依据：19-20 选1｜23-24A 选2｜24-25 选1｜20-21 选5（周期/多值/有界性/展开式正误）</p>
+  <h4><span class="ic">📌</span>定义</h4>
+  <div class="formula">
+    <span class="fl">$e^{z}=e^{x}(\cos y+i\sin y)$；$\sin z=\dfrac{e^{iz}-e^{-iz}}{2i}$；$\cos z=\dfrac{e^{iz}+e^{-iz}}{2}$。</span>
+    <span class="fl">$\sinh z=\dfrac{e^{z}-e^{-z}}{2}$；$\cosh z=\dfrac{e^{z}+e^{-z}}{2}$。（双曲）</span>
+  </div>
+  <h4><span class="ic">📌</span>必背性质表（选择高频）</h4>
+  <table class="tx">
+    <tr><th>函数</th><th>周期</th><th>有界性</th><th>零点</th><th>解析性</th></tr>
+    <tr><td>$e^z$</td><td>$2\pi i$</td><td>无界（$|e^z|=e^x$）</td><td>无</td><td>处处解析</td></tr>
+    <tr><td>$\sin z,\cos z$</td><td>$2\pi$</td><td><b>无界</b></td><td>$k\pi,\ \frac{\pi}{2}+k\pi$</td><td>处处解析</td></tr>
+    <tr><td>$\operatorname{Ln}z$</td><td>—</td><td>多值</td><td>—</td><td>除负实轴（分支割线）</td></tr>
+    <tr><td>$z^{\alpha},z^{1/n}$</td><td>—</td><td>一般多值</td><td>—</td><td>—</td></tr>
+  </table>
+  <h4><span class="ic">📌</span>常用恒等式</h4>
+  <div class="formula">
+    <span class="fl">$\sin^2z+\cos^2z=1$；$\sin(iz)=i\sinh z$；$\cos(iz)=\cosh z$；$e^{iz}=\cos z+i\sin z$。</span>
+  </div>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul>
+    <li><span class="hl">$|\sin z|\le1$、$|\cos z|\le1$ 在复平面不成立</span>（真题反复挖坑）。例如 $\sin(i)=i\sinh(1)\approx 1.175\,i$，其模 $>1$。</li>
+    <li>$e^z$ 的周期是 $2\pi i$（含 $i$），不是 $2\pi$；而 $\sin,\cos$ 周期才是 $2\pi$。</li>
+  </ul></div>
+  <h4><span class="ic">🪄</span>口诀</h4>
+  <div class="mn">指数周期 $2\pi i$，正余弦周期 $2\pi$；正余弦<b>无界</b>、$\operatorname{Ln}$ <b>多值</b>。</div>
+</section>
+
+<div class="part">第二部分 · 极限、可导与解析</div>
+
+<!-- 考点6 -->
+<section class="pt" id="p6">
+  <h2>考点 6 · 极限与连续</h2>
+  <p class="src">依据：19-20 三｜23-24A 三（判断复函数/二元极限）；20-21 选2（连续充要）｜23-24B 填1、23-24A 填5（极限）</p>
+  <h4><span class="ic">📌</span>核心结论</h4>
+  <div class="formula">
+    <span class="fl">$f=u+iv$ 在 $z_0$ 有极限 $\Leftrightarrow$ $u,v$ 作为二元函数在 $(x_0,y_0)$ 分别有极限。</span>
+    <span class="fl">$f$ 在 $z_0$ 连续 $\Leftrightarrow$ $u,v$ 在 $(x_0,y_0)$ <b>都连续</b>（20-21 选2 答案 C）。</span>
+  </div>
+  <h4><span class="ic">🧩</span>证明「极限不存在」/「存在」的步骤</h4>
+  <ol class="steps">
+    <li>令 $z=x+iy$，整理出要判的二元量（$u$ 或 $v$）。</li>
+    <li><b>证不存在：</b>取 $y=kx$（或沿实轴、虚轴），若结果依赖 $k$，则极限不存在。</li>
+    <li><b>证存在：</b>用夹逼/放缩，或用极坐标 $x=r\cos\theta,y=r\sin\theta$ 看是否与 $\theta$ 无关。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul>
+    <li>「沿一条路径极限相同」不能说明极限存在，必须证明<b>所有路径</b>一致；但「找到两条路径结果不同」即可判不存在。</li>
+    <li>复极限 $\lim_{z\to0}z\bar z/|z|^2$：写成 $x,y$ 后会看到方向相关，常用 $y=kx$。</li>
+  </ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例（19-20 三 / 23-24A 三 同源）判断 $\displaystyle\lim_{(x,y)\to(0,0)}\frac{2xy}{x^2+y^2}$ 是否存在。</div>
+    <div class="sol">令 $y=kx$：得 $\dfrac{2k}{1+k^2}$，随 $k$ 变（$k=0\to0$，$k=1\to1$）→ <span class="ans">不存在</span>。</div>
+  </div>
+</section>
+
+<!-- 考点7 -->
+<section class="pt" id="p7">
+  <h2>考点 7 · 可导与解析的概念</h2>
+  <p class="src">依据：19-20 选2｜23-24B 选4｜24-25 选4｜25-26 选4（可导vs解析）；20-21 选3、23-24B 选2、24-25 选2（解析区域）；23-24A 选3（原函数）</p>
+  <h4><span class="ic">📌</span>定义与关系</h4>
+  <div class="formula">
+    <span class="fl"><b>可导（一点）：</b>$\displaystyle f'(z_0)=\lim_{\Delta z\to0}\frac{f(z_0+\Delta z)-f(z_0)}{\Delta z}$ 存在。</span>
+    <span class="fl"><b>解析：</b>$f$ 在 $z_0$ 的<u>某邻域内</u>处处可导（解析是“区域”概念）。</span>
+    <span class="fl"><b>关系：</b>解析 $\Rightarrow$ 可导；可导 $\nRightarrow$ 解析。<span class="pn">「可导是解析的必要条件」</span>。</span>
+    <span class="fl"><b>解析区域：</b>挖去使分母 $=0$（或使函数不解析）的点后的连通区域。</span>
+    <span class="fl"><b>原函数：</b>单连通域内，$f$ 解析 $\Leftrightarrow$ $f$ 有原函数 $F$（$F'=f$）。——23-24A 选3 答案「充要条件」。</span>
+  </div>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul>
+    <li>$\bar z$、$|z|$、$x-iy$、$\operatorname{Re}z$、$\operatorname{Im}z$ 这类函数<b>处处不可导</b>，别把「可导」误判为「解析」。</li>
+    <li>「在 $z_0$ 可导」与「在 $z_0$ 解析」是两回事；只在一点/一线可导一定<b>不解析</b>。</li>
+  </ul></div>
+</section>
+
+<!-- 考点8 -->
+<section class="pt" id="p8">
+  <h2>考点 8 · C-R 方程 · 判断可导 / 解析</h2>
+  <p class="src">依据：20-21 三｜23-24B 三｜24-25 三｜25-26 三（4/6 套，大题三）</p>
+  <h4><span class="ic">📌</span>公式（直角 + 极坐标）</h4>
+  <div class="formula">
+    <span class="fl"><b>直角：</b>$u_x=v_y$，$u_y=-v_x$；此时 <span class="pn">$f'(z)=u_x+i\,v_x=v_y-i\,u_y$</span>。</span>
+    <span class="fl"><b>极坐标：</b>$r u_r=v_\theta$，$u_\theta=-r v_r$（$z=re^{i\theta}$，$f=u+iv$）。</span>
+    <span class="fl"><b>判定：</b>$u,v$ 在区域可微 且 C-R 处处成立 $\Leftrightarrow$ $f$ 在区域解析。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤</h4>
+  <ol class="steps">
+    <li>拆 $f=u+iv$。</li>
+    <li>求 $u_x,u_y,v_x,v_y$。</li>
+    <li>令 C-R 成立，解 $(x,y)$：可能是全平面 / 一条线 / 一个点 / 空集。</li>
+    <li>结论：区域→解析；点或线→在这些点可导、<b>处处不解析</b>；空集→处处不可导。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul>
+    <li>结论两条分开写：<b>可导于何处 + 解析于何处</b>（分开给分）。</li>
+    <li>配成 $(x+iy)^2$ 时用恒等式 $x^2-y^2+2xyi=(x+iy)^2=z^2$ 快速下车。</li>
+  </ul></div>
+  <h4><span class="ic">🪄</span>口诀</h4>
+  <div class="mn">实对虚导相等，实虚交叉反号；判可导解方程，判解析看区域。</div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（25-26 三）$f(z)=xy+i(x^2+y^2)$ 何处可导、何处解析？</div>
+    <div class="sol">$u_x=y,u_y=x,v_x=2x,v_y=2y$；$y=2y\Rightarrow y=0$，$x=-2x\Rightarrow x=0$。仅 $(0,0)$ 成立 → <span class="ans">仅 $z=0$ 可导，处处不解析</span>。</div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（同型）$f(z)=x^2-y^2+2xyi$。</div>
+    <div class="sol">$u_x=2x=v_y$，$u_y=-2y=-v_x$ 恒成立 → <span class="ans">处处可导、处处解析</span>，且 $f(z)=z^2$。</div>
+  </div>
+</section>
+
+<!-- 考点9 -->
+<section class="pt" id="p9">
+  <h2>考点 9 · 调和函数求解析函数（大题四，六套全考）</h2>
+  <p class="src">依据：19-20 四（$u=x^3-3xy^2$）｜20-21 四（$u=\frac{y}{x^2+y^2}$）｜23-24B 四（$v=\frac{y}{x^2+y^2}$）｜23-24A 四（$v=e^{mx}\sin y$ 求 $m$）｜24-25 四（$u=x^3-3xy^2$）｜25-26 四（$v=y^3-3x^2y$）</p>
+  <h4><span class="ic">📌</span>调和函数定义</h4>
+  <div class="formula">
+    <span class="fl">$u$ 调和 $\Leftrightarrow$ $u_{xx}+u_{yy}=0$（拉普拉斯方程）。解析函数 $f=u+iv$ 中 $u,v$ 必调和且互为「共轭调和函数」。</span>
+  </div>
+  <h4><span class="ic">📌</span>方法一（微分法，最快，推荐）</h4>
+  <div class="formula">
+    <span class="fl"><b>给 $u$ 求 $f$：</b>$f'(z)=u_x-i\,u_y$。</span>
+    <span class="fl"><b>给 $v$ 求 $f$：</b>$f'(z)=v_y+i\,v_x$。</span>
+    <span class="fl"><b>化 $z$ 的绝招：</b>代入后 <span class="pn">令 $y=0$、$x=z$</span>，即得 $f'(z)$。</span>
+    <span class="fl"><b>收尾：</b>$f(z)=\int f'(z)dz+C$，用初值定 $C$。</span>
+  </div>
+  <h4><span class="ic">📌</span>方法二（偏积分法，用于只求 $u$ 或 $v$ 时）</h4>
+  <div class="formula">
+    <span class="fl">由 $\varphi_y=-\varphi_x$ 型：用 $v=\int v_x dx$ 或 $v=\int(-u_y)dx$ 等，积分后用「另一条 C-R」定含 $y$ 的任意函数。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤（方法一）</h4>
+  <ol class="steps">
+    <li><b>先看清给的是 $u$ 还是 $v$</b>——决定用哪条公式，错用全盘皆输。</li>
+    <li>求两个偏导，代公式得 $f'(z)$ 的 $(x,y)$ 表达式。</li>
+    <li>令 $y=0$、$x=z$，得到 $f'(z)$（只含 $z$）。</li>
+    <li>积分 + $C$；代初值定 $C$。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul>
+    <li>口诀：<span class="hl">给 $u$ 用 $u_x-i u_y$；给 $v$ 用 $v_y+i v_x$</span>。真题 20-21 给 $u$、23-24B 给 $v$，同是 $\frac{y}{x^2+y^2}$ 但结果不同。</li>
+    <li>「令 $y=0,x=z$」只适用于 $f'(z)$ 是解析函数的情形，别在 $f$ 的实部上直接套。</li>
+    <li>漏 $+C$、不代初值是最常见失分点。</li>
+  </ul></div>
+  <h4><span class="ic">🪄</span>口诀</h4>
+  <div class="mn">给 u 看 u<sub>x</sub>−i u<sub>y</sub>，给 v 看 v<sub>y</sub>+i v<sub>x</sub>；令 y=0 换 z，积分加 C 定初值。</div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（19-20 四 / 24-25 四）$u=x^3-3xy^2$，$f(0)=i$，求 $f(z)$。</div>
+    <div class="sol">$u_x=3x^2-3y^2,\ u_y=-6xy$；$f'(z)=3x^2-3y^2+6xyi=3z^2$；$f(z)=z^3+C$，$f(0)=i\Rightarrow C=i$。<span class="ans">$f(z)=z^3+i$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（20-21 四）$u=\dfrac{y}{x^2+y^2}$，$f(1)=0$，求 $f(z)$。</div>
+    <div class="sol">$f'(z)=u_x-iu_y=\dfrac{-2xy-i(x^2-y^2)}{(x^2+y^2)^2}$；令 $y=0$ 得 $-\dfrac{i}{x^2}$，故 $f'(z)=-\dfrac i{z^2}$；$f(z)=\dfrac iz+C$，$f(1)=0\Rightarrow C=-i$。<span class="ans">$f(z)=\dfrac iz-i$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（23-24B 四，给的是 $v$）$v=\dfrac{y}{x^2+y^2}$，$f(2)=0$。</div>
+    <div class="sol">$f'(z)=v_y+iv_x=\dfrac{x^2-y^2-2xyi}{(x^2+y^2)^2}=\dfrac{1}{z^2}$；$f(z)=-\dfrac1z+C$，$f(2)=0\Rightarrow C=\frac12$。<span class="ans">$f(z)=-\dfrac1z+\dfrac12$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 4（23-24A 四）$v=e^{mx}\sin y$ 调和，求 $m$ 与 $f(z)$。</div>
+    <div class="sol">$v_{xx}=m^2e^{mx}\sin y,\ v_{yy}=-e^{mx}\sin y$；调和 $v_{xx}+v_{yy}=0\Rightarrow m^2-1=0\Rightarrow m=\pm1$。$m=1$ 时 $f'(z)=v_y+iv_x=e^x\cos y+ie^x\sin y=e^z$，<span class="ans">$f(z)=e^z+C$</span>。</div>
+  </div>
+</section>
+
+<div class="part">第三部分 · 级数与奇点</div>
+
+<!-- 考点10 -->
+<section class="pt" id="p10">
+  <h2>考点 10 · 复级数敛散性判断</h2>
+  <p class="src">依据：19-20 填5｜20-21 选4｜23-24B 填5｜23-24A 选5｜24-25 填5｜25-26 填5（六套全考）</p>
+  <h4><span class="ic">📌</span>判据大全</h4>
+  <div class="formula">
+    <span class="fl"><b>定义：</b>$\sum|z_n|$ 收敛 $\Rightarrow$ 绝对收敛；收敛但不绝对 $\Rightarrow$ 条件收敛。</span>
+    <span class="fl"><b>比值：</b>$\lim\Big|\dfrac{z_{n+1}}{z_n}\Big|=L$，$L<1$ 绝对收敛，$L>1$ 发散，$L=1$ 失效。</span>
+    <span class="fl"><b>根值：</b>$\lim\sqrt[n]{|z_n|}=L$，同上判。</span>
+    <span class="fl"><b>实虚部分解：</b>$\sum z_n$ 收敛 $\Leftrightarrow$ $\sum\operatorname{Re}z_n$ 和 $\sum\operatorname{Im}z_n$ 都收敛。</span>
+    <span class="fl"><b>参考实级数：</b>$\sum\dfrac{1}{n^p}$（$p>1$ 收、$p\le1$ 散）；$\sum\dfrac{(-1)^n}{n}$（条件收）；几何级数 $\sum q^n$（$|q|<1$ 收）。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤</h4>
+  <ol class="steps">
+    <li>先取模判 $\sum|z_n|$：能用「比值/根值/比较 $p$ 级数」直接结论最好。</li>
+    <li>绝对收敛→直接答。</li>
+    <li>不绝对→拆实虚部，看是否交错调和类 → 条件收敛；否则发散。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>「条件收敛」必须同时证明<b>收敛</b>和<b>不绝对收敛</b>两步。</li><li>含 $i^n$ 的级数：$i^n$ 周期 $i,-1,-i,1$，可拆实虚部处理。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（24-25 填5）$\sum\dfrac{(1+3i)^n}{n!}$。</div>
+    <div class="sol">比值 $\dfrac{|1+3i|^{n+1}/(n+1)!}{|1+3i|^{n}/n!}=\dfrac{\sqrt{10}}{n+1}\to0$。<span class="ans">绝对收敛</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2 $\sum\dfrac{(1+i)(-1)^n}{n}$。</div>
+    <div class="sol">取模 $\sum\frac{\sqrt2}{n}$ 发散（不绝对）；实虚部都是 $\sum\frac{(-1)^n}{n}$ 交错调和收敛。<span class="ans">条件收敛</span></div>
+  </div>
+</section>
+
+<!-- 考点11 -->
+<section class="pt" id="p11">
+  <h2>考点 11 · 幂级数收敛半径与收敛域（Abel）</h2>
+  <p class="src">依据：19-20 填4、选5｜20-21 五、填5｜23-24B 选5｜23-24A 填4｜24-25 选5｜25-26 选5</p>
+  <h4><span class="ic">📌</span>公式</h4>
+  <div class="formula">
+    <span class="fl"><b>收敛半径：</b>$R=\displaystyle\lim\Big|\dfrac{a_n}{a_{n+1}}\Big|=\dfrac{1}{\lim\sqrt[n]{|a_n|}}$。</span>
+    <span class="fl"><b>Abel：</b>在 $z_1\neq z_0$ 收敛 ⇒ 在 $|z-z_0|<|z_1-z_0|$ 内<b>绝对收敛</b>；在 $z_1$ 发散 ⇒ 在 $|z-z_0|>|z_1-z_0|$ 内<b>发散</b>。</span>
+    <span class="fl"><b>收敛域：</b>$|z-z_0|<R$ 内处处绝对收敛；边界 $|z-z_0|=R$ 上逐点单独判断。</span>
+  </div>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>比值是 $a_n/a_{n+1}$，别写反。</li><li>Abel 题比「到中心 $z_0$ 的距离」，不是比 $|z|$。</li><li>两个级数相减求公共收敛域要取交集（真题选5常出 $\sum(\cdots)(z-1)^n+\sum(\cdots)(z-1)^{-n}$ 型，正负幂都要收敛）。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（20-21 五）$\sum\dfrac{n}{2^n}z^n$ 收敛半径。</div>
+    <div class="sol">$R=\lim\dfrac{n/2^n}{(n+1)/2^{n+1}}=\lim\dfrac{2n}{n+1}=\ $<span class="ans">$2$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（20-21 填5）$\sum c_n(z-2)^n$ 在 $z=0$ 收敛，问 $z=3$ 处？</div>
+    <div class="sol">$z=0$ 距心 $2$，故 $|z-2|<2$ 内绝对收敛；$z=3$ 距心 $1<2$。<span class="ans">绝对收敛</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（19-20 填4）$\sum(1+i)^n z^n$。</div>
+    <div class="sol">$R=\dfrac{1}{\lim\sqrt[n]{|1+i|^n}}=\dfrac1{|1+i|}=\dfrac1{\sqrt2}=\ $<span class="ans">$\dfrac{\sqrt2}{2}$</span></div>
+  </div>
+</section>
+
+<!-- 考点12 -->
+<section class="pt" id="p12">
+  <h2>考点 12 · 奇点分类与判定</h2>
+  <p class="src">依据：19-20 选4｜23-24B 选3｜24-25 选3｜25-26 选3（4/6 套）</p>
+  <h4><span class="ic">📌</span>三种奇点的判别（看洛朗展开最低负幂）</h4>
+  <div class="formula">
+    <span class="fl"><b>可去奇点：</b>$\lim_{z\to z_0}f(z)$ 有限（展开<u>无负幂</u>）。</span>
+    <span class="fl"><b>$m$ 阶极点：</b>$(z-z_0)^m f(z)$ 在 $z_0$ 解析且非零（展开最低负幂 $z^{-m}$）。</span>
+    <span class="fl"><b>本性奇点：</b>展开有<u>无限多负幂</u>（如 $e^{1/z}$、$\sin\frac1z$）。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤</h4>
+  <ol class="steps">
+    <li>对 $\sin,\cos,e^z$ 作泰勒（$\sin z\sim z-\frac{z^3}{6}$，$e^z\sim1+z$）。</li>
+    <li>除分母看最低负幂：无→可去；$-m$→$m$ 阶极点。</li>
+  </ol>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（24-25 选3）$z=0$ 是 $\dfrac{\sin z-z}{z^3}$ 的？</div>
+    <div class="sol">$\sin z-z=-\frac{z^3}{6}+\cdots$，除 $z^3$ 得 $-\frac16+\cdots$ 无负幂。<span class="ans">可去奇点</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（23-24B 选3）$z=0$ 是 $\dfrac{\sin z}{z^3}$ 的？</div>
+    <div class="sol">$\sim\dfrac{1}{z^2}$。<span class="ans">二阶极点</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（19-20 选4）$z=0$ 是 $\dfrac{1}{z^2(z-3)}$ 的？</div>
+    <div class="sol">$z^2f(0)=\frac{-1}{3}\neq0$。<span class="ans">二阶极点</span></div>
+  </div>
+</section>
+
+<div class="part">第四部分 · 留数与复积分（大题六主力）</div>
+
+<!-- 考点13 -->
+<section class="pt" id="p13">
+  <h2>考点 13 · 留数的计算</h2>
+  <p class="src">依据：19-20 五｜20-21 六｜23-24B 五｜24-25 五｜25-26 五</p>
+  <h4><span class="ic">📌</span>四大公式</h4>
+  <div class="formula">
+    <span class="fl"><b>一阶极点：</b>$\operatorname{Res}[f,z_0]=\displaystyle\lim_{z\to z_0}(z-z_0)f(z)$。</span>
+    <span class="fl"><b>$m$ 阶极点：</b>$\operatorname{Res}[f,z_0]=\dfrac{1}{(m-1)!}\displaystyle\lim_{z\to z_0}\dfrac{d^{m-1}}{dz^{m-1}}\big[(z-z_0)^m f(z)\big]$。</span>
+    <span class="fl"><b>$P/Q$ 一阶极点：</b>若 $Q(z_0)=0,Q'(z_0)\ne0$，则 $\operatorname{Res}=\dfrac{P(z_0)}{Q'(z_0)}$。</span>
+    <span class="fl"><b>含 $e^z,\sin,\cos$：</b>洛朗展开，<span class="pn">取 $z^{-1}$ 系数</span>。</span>
+  </div>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>$m$ 阶公式是 $(m-1)!$ + $(m-1)$ 阶导。</li><li>$(1-z)^2$ 与 $(z-1)^2$ 相同，去因子后符号/系数别丢。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（19-20 五）$f=\dfrac{1}{z(z+2)^2}$。</div>
+    <div class="sol">$\operatorname{Res}[f,0]=\lim\dfrac1{(z+2)^2}=\dfrac14$；$\operatorname{Res}[f,-2]=\lim\dfrac{d}{dz}\Big[\dfrac1z\Big]=\dfrac{-1}{4}$。<span class="ans">$\dfrac14,\,-\dfrac14$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（25-26 五）$f=\dfrac{z}{(z-1)(z+1)^2}$。</div>
+    <div class="sol">$\operatorname{Res}[f,1]=\dfrac14$；$\operatorname{Res}[f,-1]=\lim\dfrac{d}{dz}\Big[\dfrac{z}{z-1}\Big]=-\dfrac14$。<span class="ans">$\dfrac14,\,-\dfrac14$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（24-25 五）$f=\dfrac{5z-2}{z(1-z)^2}$。</div>
+    <div class="sol">$\operatorname{Res}[f,0]=\lim\dfrac{5z-2}{(1-z)^2}=-2$；$\operatorname{Res}[f,1]=\lim\dfrac{d}{dz}\Big[\dfrac{5z-2}{z}\Big]=\lim\dfrac2{z^2}=2$。<span class="ans">$-2,\,2$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 4（展开法）$\dfrac{e^z-1}{z^4}$ 在 $0$ 处留数。</div>
+    <div class="sol">$=\dfrac1{z^3}+\dfrac1{2z^2}+\dfrac1{6z}+\cdots$，$z^{-1}$ 系数 <span class="ans">$\dfrac16$</span>。</div>
+  </div>
+</section>
+
+<!-- 考点14 -->
+<section class="pt" id="p14">
+  <h2>考点 14 · Cauchy 积分定理 · 复合闭路 · 原函数</h2>
+  <p class="src">依据：23-24A 选3（原函数充要）；填空积分 23-24A 填3、20-21 填4 等直接用到「解析域内积分为 0」</p>
+  <h4><span class="ic">📌</span>三条定理</h4>
+  <div class="formula">
+    <span class="fl"><b>柯西-古萨基本定理：</b>$f$ 在单连通域 $D$ 内解析 ⇒ 对 $D$ 内任意闭曲线 $C$，$\displaystyle\oint_C f\,dz=0$。</span>
+    <span class="fl"><b>复合闭路定理：</b>外圈可由内部若干小圈代替，$\displaystyle\oint_C=\sum_k\oint_{C_k}$（用于 C 内有洞/奇点）。</span>
+    <span class="fl"><b>与路径无关：</b>单连通域内解析函数，积分只与起终点有关，与路径无关。</span>
+    <span class="fl"><b>原函数/牛莱公式：</b>若 $F'=f$，则 $\displaystyle\int_{z_0}^{z_1}f\,dz=F(z_1)-F(z_0)$。</span>
+  </div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例（20-21 填4）$\displaystyle\oint_{|z|=1}\dfrac{\sin z}{z^2+5z+6}\,dz$。</div>
+    <div class="sol">极点 $z=-2,-3$ 都在 $|z|=1$ 外，被积函数在 $|z|\le1$ 解析，由柯西定理：<span class="ans">$0$</span>。</div>
+  </div>
+  <div class="ex">
+    <div class="q">例（23-24A 填3）$\displaystyle\oint_{|z-1|=\frac12}\dfrac{\cos z}{z}\,dz$。</div>
+    <div class="sol">$z=0$ 不在圆 $|z-1|=\frac12$ 内，$\cos z/z$ 在圆内解析：<span class="ans">$0$</span>。</div>
+  </div>
+</section>
+
+<!-- 考点15 -->
+<section class="pt" id="p15">
+  <h2>考点 15 · Cauchy 积分公式与高阶导数公式</h2>
+  <p class="src">依据：19-20 六1、六2｜20-21 七2、七4｜23-24B 六1、六2｜23-24A 五2、五3｜24-25 六1、六2｜25-26 六1、六2</p>
+  <h4><span class="ic">📌</span>公式</h4>
+  <div class="formula">
+    <span class="fl"><b>一次：</b>$\displaystyle\oint_C\dfrac{f(z)}{z-z_0}dz=2\pi i\,f(z_0)$（$z_0$ 在 $C$ 内，$f$ 在 $C$ 内解析）。</span>
+    <span class="fl"><b>高阶：</b>$\displaystyle\oint_C\dfrac{f(z)}{(z-z_0)^{n+1}}dz=\dfrac{2\pi i}{n!}f^{(n)}(z_0)$。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤</h4>
+  <ol class="steps">
+    <li>看非解析点是否在 $C$ 内（在外→结果 $0$，见考点14）。</li>
+    <li>分子记为 $f(z)$（须解析）；分母摆成 $(z-z_0)$ 或 $(z-z_0)^{n+1}$。</li>
+    <li>套上面公式，算 $f(z_0)$ 或 $f^{(n)}(z_0)$。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>高阶要除以 $n!$。</li><li>$\cos z$ 二阶导 $-\cos z$、$\sin$ 二阶导 $-\sin z$ 别把符号丢了。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（20-21 七2）$\displaystyle\oint_{|z-2|=1}\dfrac{e^z}{z-2}dz$。</div>
+    <div class="sol"><span class="ans">$2\pi i\,e^2$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（19-20 六2）$\displaystyle\oint\dfrac{\cos z}{(z-1)^3}dz$（$|z|=r>1$）。</div>
+    <div class="sol">$\dfrac{2\pi i}{2!}(\cos z)''|_{1}=\pi i(-\cos1)$。<span class="ans">$-\pi i\cos1$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（20-21 七3）$\displaystyle\oint_{|z|=2}\dfrac{dz}{(z+1)^4}$。</div>
+    <div class="sol">$n+1=4\Rightarrow n=3$，$f(z)=1$，$f^{(3)}=0$。<span class="ans">$0$</span></div>
+  </div>
+</section>
+
+<!-- 考点16 -->
+<section class="pt" id="p16">
+  <h2>考点 16 · 留数定理与无穷远点留数</h2>
+  <p class="src">依据：19-20 六4｜20-21 七4｜23-24A 五4｜24-25 六4｜25-26 六4（无穷远留数 5/6 套用到）</p>
+  <h4><span class="ic">📌</span>公式</h4>
+  <div class="formula">
+    <span class="fl"><b>留数定理：</b>$\displaystyle\oint_C f\,dz=2\pi i\sum_{C\text{内奇点}}\operatorname{Res}[f,z_k]$。</span>
+    <span class="fl"><b>无穷远换算：</b>$\operatorname{Res}[f,\infty]=-\operatorname{Res}\!\Big[\tfrac1{z^2}f(\tfrac1z),0\Big]$。</span>
+    <span class="fl"><b>含 ∞ 版本：</b>$C$ 围住全部有限奇点 ⇒ $\displaystyle\oint_C f\,dz=-2\pi i\operatorname{Res}[f,\infty]$。</span>
+  </div>
+  <h4><span class="ic">🧩</span>何时用无穷远法</h4>
+  <ol class="steps">
+    <li>分母高次（$z^4,z^6$）或奇点多且都在 $C$ 内 → 用无穷远法省事。</li>
+    <li>算 $\tfrac1{z^2}f(\tfrac1z)$ 在 $z=0$ 的 $z^{-1}$ 系数（多为 $0$）。</li>
+    <li>$\operatorname{Res}[f,\infty]=-(\text{该系数})$；$\oint=-2\pi i\operatorname{Res}[f,\infty]$。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>两个负号一并背：<span class="hl">$\oint=-2\pi i\operatorname{Res}[f,\infty]$；$\operatorname{Res}[f,\infty]=-\operatorname{Res}[\frac1{z^2}f(\frac1z),0]$</span>。</li><li>$f(\frac1z)$ 之后别忘乘 $\frac1{z^2}$。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（24-25 六4 / 25-26 六4）$\displaystyle\oint_{|z|=2}\dfrac{z}{z^4-1}dz$。</div>
+    <div class="sol">$\tfrac1{z^2}f(\tfrac1z)=\dfrac{z}{1-z^4}=z+z^5+\cdots$，无 $1/z$ 项 → $\operatorname{Res}[f,\infty]=0$。<span class="ans">$=0$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（19-20 六4）$\displaystyle\oint_{|z|=2}\dfrac{dz}{z^6+5}$。</div>
+    <div class="sol">$\tfrac1{z^2}f(\tfrac1z)=\dfrac{z^4}{1+5z^6}$ 无 $1/z$ 项，$\operatorname{Res}[f,\infty]=0$。<span class="ans">$=0$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（23-24B 六1）$\displaystyle\oint_{|z|=3}\dfrac{dz}{z(z-1)(z-2)}$。</div>
+    <div class="sol">$\sum\operatorname{Res}=\frac12-1+\frac12=0$。<span class="ans">$=0$</span></div>
+  </div>
+</section>
+
+<!-- 考点17 -->
+<section class="pt" id="p17">
+  <h2>考点 17 · 路径积分（参数化法）</h2>
+  <p class="src">依据：19-20 六3｜20-21 七1｜23-24B 六3｜23-24A 五1｜24-25 六3｜25-26 六3（六套全考）</p>
+  <h4><span class="ic">📌</span>两种方法</h4>
+  <div class="formula">
+    <span class="fl"><b>参数化：</b>$z=z(t),\,t:a\to b$，$\displaystyle\int_C f\,dz=\int_a^b f(z(t))z'(t)dt$。</span>
+    <span class="fl"><b>实虚部分开：</b>$\int f\,dz=\int(udx-vdy)+i\int(vdx+udy)$。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤（沿曲线 $y=g(x)$）</h4>
+  <ol class="steps">
+    <li>$z=x+ig(x)$，$dz=(1+ig'(x))dx$。</li>
+    <li>把被积函数中 $x,y$ 全用 $x$ 表出。</li>
+    <li>展开 $(\text{Re}+i\text{Im})(1+ig')$，实虚部分别定积分，限 $x$ 从起点到终点。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>$dz$ 那个系数别漏。</li><li>$i^2=-1$ 合并时，实部、虚部分开算再相加。</li><li>若曲线是圆弧 → $z=re^{i\theta}$（20-21 七1 左半圆）。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（19-20 六3）$\displaystyle\int_C(x-yi)dz$，$C:y=x^2,\ 0\to1+i$。</div>
+    <div class="sol">$z=x+ix^2,\ dz=(1+2xi)dx$；$\int_0^1(x-x^2i)(1+2xi)dx=\int_0^1[(x+2x^3)+ix^2]dx=1+\frac{i}{3}$。<span class="ans">$1+\dfrac i3$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（20-21 七1）$\displaystyle\int_C|z|dz$，$C$ 为 $|z|=1$ 左半圆（$-i\to i$）。</div>
+    <div class="sol">$z=e^{i\theta},\ \theta:\frac{\pi}{2}\to\frac{3\pi}2$；$dz=ie^{i\theta}d\theta$；$\int_{\pi/2}^{3\pi/2}|e^{i\theta}|ie^{i\theta}d\theta=ie^{i\theta}\big|_{\pi/2}^{3\pi/2}=2i$。<span class="ans">$2i$</span></div>
+  </div>
+</section>
+
+<!-- 考点18 -->
+<section class="pt" id="p18">
+  <h2>考点 18 · 广义积分（留数法求实积分）</h2>
+  <p class="src">依据：19-20 六5｜20-21 七5｜23-24B 六5｜23-24A 五5｜24-25 六5｜25-26 六5（六套全考，固定模板）</p>
+  <h4><span class="ic">📌</span>两大常考类型模板</h4>
+  <div class="formula">
+    <span class="fl"><b>类型 I（含 $e^{imx}$，用于 $\sin/\cos$）：</b>$f=R(z)e^{imz}$，$\displaystyle\int_{-\infty}^{\infty}R(x)e^{imx}dx=2\pi i\sum_{上半平面}\operatorname{Res}$；再取实部($\cos$)或虚部($\sin$)。</span>
+    <span class="fl"><b>类型 II（纯有理函数）：</b>$\displaystyle\int_{-\infty}^{\infty}R(x)dx=2\pi i\sum_{上半平面}\operatorname{Res}[R]$（需 $R$ 分母次数 $\ge$ 分子次数 $+2$）。</span>
+    <span class="fl"><b>奇偶化：</b>被积偶函数时 $\displaystyle\int_0^\infty=\tfrac12\int_{-\infty}^\infty$；奇函数积分为 $0$。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤（类型 I）</h4>
+  <ol class="steps">
+    <li>$\sin\to\operatorname{Im}(e^{imx})$，$\cos\to\operatorname{Re}(e^{imx})$。</li>
+    <li>只留<b>上半平面</b>奇点（$y>0$ 的根）。</li>
+    <li>逐个求留数（一阶：$\lim(z-z_0)f$）。</li>
+    <li>乘 $2\pi i$ 求和，取实/虚部；$0\to\infty$ 偶函数除以 $2$。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>只算上半平面奇点，下半平面不算。</li><li>$\sin$ 取虚部、$\cos$ 取实部。</li><li>$\int_0^\infty$ 偶函数要 $\times\frac12$（真题反复考）。</li><li>系数 $m\ge0$ 才能用上半平面（$m<0$ 换下半平面）。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（20-21 七5）$\displaystyle\int_{-\infty}^{\infty}\dfrac{\cos x}{x^2+4x+5}dx$。</div>
+    <div class="sol">极点 $-2\pm i$，上半取 $-2+i$。$\operatorname{Res}\big[\tfrac{e^{iz}}{(z+2+i)(z+2-i)},-2+i\big]=\tfrac{e^{-1-2i}}{2i}$；乘 $2\pi i$ 得 $\pi e^{-1}(\cos2-i\sin2)$，取实部 <span class="ans">$\pi e^{-1}\cos2$</span>。</div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（19-20 六5）$\displaystyle\int_0^{\infty}\dfrac{x\sin x}{x^2+1}dx$。</div>
+    <div class="sol">$\int_{-\infty}^{\infty}\frac{xe^{ix}}{x^2+1}dx=\pi ie^{-1}$，取虚部 $\pi e^{-1}$，偶函数 $\int_0^\infty=\frac12\pi e^{-1}$。<span class="ans">$\dfrac{\pi}{2e}$</span></div>
+  </div>
+</section>
+
+<div class="part">第五部分 · 级数展开（大题七）</div>
+
+<!-- 考点19 -->
+<section class="pt" id="p19">
+  <h2>考点 19 · 泰勒级数展开</h2>
+  <p class="src">依据：19-20 七1｜20-21 八1｜23-24B 七1｜23-24A 六3｜24-25 七1｜25-26 七1</p>
+  <h4><span class="ic">📌</span>必背展开表</h4>
+  <div class="formula">
+    <span class="fl">$\dfrac{1}{1-z}=\displaystyle\sum_{n=0}^{\infty}z^n\ (|z|<1)$；</span>
+    <span class="fl">$e^z=\sum\dfrac{z^n}{n!}$；$\sin z=\sum\dfrac{(-1)^n z^{2n+1}}{(2n+1)!}$；$\cos z=\sum\dfrac{(-1)^n z^{2n}}{(2n)!}$；</span>
+    <span class="fl">$\ln(1+z)=\sum\dfrac{(-1)^n z^{n+1}}{n+1}\ (|z|<1)$；$(1+z)^\alpha=1+\alpha z+\cdots$。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤（在 $z_0$ 展开）</h4>
+  <ol class="steps">
+    <li>把函数凑成含 $(z-z_0)$ 的形式。</li>
+    <li>配成 $\dfrac{A}{1-w}$，$w$ 为 $(z-z_0)$ 的倍数（确保 $|w|<1$）。</li>
+    <li>$\dfrac1{1-w}=\sum w^n$ 展开，乘回系数，写收敛范围。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>$z_0\neq0$ 时必须先变出 $(z-z_0)$。</li><li>收敛半径 = 到最近奇点的距离。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（19-20 七1）$\dfrac{z}{z+2}$ 在 $z=1$。</div>
+    <div class="sol">$=1-\dfrac23\dfrac1{1+\frac{z-1}3}=1-\dfrac23\sum(-1)^n\big(\frac{z-1}{3}\big)^n$。<span class="ans">$|z-1|<3$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（24-25 七1）$\ln(1+z)$ 在 $0$。</div>
+    <div class="sol">$[\ln(1+z)]'=\sum(-1)^n z^n$，积分 <span class="ans">$\sum\dfrac{(-1)^n z^{n+1}}{n+1}$，$|z|<1$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（23-24A 六3）$\dfrac1{z^2}$ 在 $z=1$。</div>
+    <div class="sol">$\dfrac1z=\sum(-1)^n(z-1)^n$，求导取负：$\dfrac1{z^2}=-\big(\tfrac1z\big)'=\sum_{n=1}^{\infty}(-1)^{n+1}n(z-1)^{n-1}$。</div>
+  </div>
+</section>
+
+<!-- 考点20 -->
+<section class="pt" id="p20">
+  <h2>考点 20 · 洛朗级数展开</h2>
+  <p class="src">依据：19-20 七2、七3｜20-21 八2｜23-24B 七2、七3｜23-24A 六1、六2｜24-25 七2、七3｜25-26 七2、七3</p>
+  <h4><span class="ic">📌</span>两条核心技巧</h4>
+  <div class="formula">
+    <span class="fl"><b>小圆环 $|z-z_0|<r$（靠近奇点）：</b>非奇点因子按 $(z-z_0)$ 展开，负幂来自 $\dfrac1{z-z_0}$。</span>
+    <span class="fl"><b>大圆环 $|z|>R$（含 $\infty$）：</b>提出 $\dfrac1z$，用 $\dfrac1{1-a/z}=\sum\big(\dfrac az\big)^n$ 按 $\dfrac1z$ 展开。</span>
+  </div>
+  <h4><span class="ic">🧩</span>步骤</h4>
+  <ol class="steps">
+    <li>部分分式拆分母。</li>
+    <li>逐个分式：<span class="hl">小环用 $(z-z_0)$ 幂，大环用 $\frac1z$ 幂</span>。</li>
+    <li>几何展开、合并、写区域。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>同函数不同环展开不同，先看环再动手。</li><li>「$1<|z|<\infty$」必提 $\frac1z$。</li><li>别丢负幂项。</li></ul></div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（小环）$\dfrac1{z(z-1)}$ 在 $0<|z-1|<1$。</div>
+    <div class="sol">$=\dfrac1{z-1}\cdot\dfrac1{1+(z-1)}=\dfrac1{z-1}\sum(-1)^n(z-1)^n$。<span class="ans">$\dfrac1{z-1}-1+(z-1)-\cdots$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（大环）$\dfrac{z}{1+z^2}$ 在 $1<|z|<\infty$。</div>
+    <div class="sol">$=\dfrac1z\sum(-1)^n z^{-2n}=\ $<span class="ans">$\dfrac1z-\dfrac1{z^3}+\dfrac1{z^5}-\cdots$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（大环）$\dfrac1{z(z-1)}$ 在 $1<|z|<\infty$。</div>
+    <div class="sol">$=\dfrac1{z^2}\sum z^{-n}=\ $<span class="ans">$\dfrac1{z^2}+\dfrac1{z^3}+\cdots$</span></div>
+  </div>
+</section>
+
+<div class="part">第六部分 · 积分变换（大题八/九）</div>
+
+<!-- 考点21 -->
+<section class="pt" id="p21">
+  <h2>考点 21 · 拉普拉斯变换解微分方程</h2>
+  <p class="src">依据：19-20 八｜20-21 九｜23-24B 八｜23-24A 七｜24-25 八｜25-26 八（六套全考，末题）</p>
+  <h4><span class="ic">📌</span>性质与公式表</h4>
+  <div class="formula">
+    <span class="fl">线性：$\mathcal L[af+bg]=a\mathcal L[f]+b\mathcal L[g]$。</span>
+    <span class="fl">微分：$\mathcal L[y']=sY-y(0)$；<span class="pn">$\mathcal L[y'']=s^2Y-s\,y(0)-y'(0)$</span>。</span>
+    <span class="fl">常用：$\mathcal L[1]=\frac1s$；$\mathcal L[e^{at}]=\frac1{s-a}$；$\mathcal L[t]=\frac1{s^2}$；$\mathcal L[\sin\omega t]=\frac{\omega}{s^2+\omega^2}$；$\mathcal L[\cos\omega t]=\frac{s}{s^2+\omega^2}$。</span>
+    <span class="fl">逆变换（留数反演）：$y(t)=\displaystyle\sum\operatorname{Res}[Y(s)e^{st}]$（对全部奇点）。</span>
+  </div>
+  <h4><span class="ic">🧩</span>完整步骤</h4>
+  <ol class="steps">
+    <li>设 $Y(s)=\mathcal L[y(t)]$。</li>
+    <li>方程两边取拉氏，代入 $y(0),y'(0)$ 求出 $Y(s)$ 的有理式。</li>
+    <li>部分分式分解（**系数法**：$A=\dfrac1{\text{其余因子}|_{s=a}}$）。</li>
+    <li>逆变换：查表，或留数反演。</li>
+  </ol>
+  <h4><span class="ic">⚠️</span>坑点</h4>
+  <div class="pit"><ul><li>$\mathcal L[y'']$ 的 $-sy(0)-y'(0)$ 两项最易漏。</li><li>重极点 $(s-a)^2$ 用 $m$ 阶极点留数公式。</li></ul></div>
+  <h4><span class="ic">🪄</span>口诀</h4>
+  <div class="mn">拉氏变、代数解、部分分式、留数反演四步走。</div>
+  <h4><span class="ic">🎯</span>经典例题</h4>
+  <div class="ex">
+    <div class="q">例 1（24-25 八）$y''+5y'+6y=e^{-t},\ y(0)=0,\ y'(0)=1$。</div>
+    <div class="sol">$s^2Y-1+5sY+6Y=\frac1{s+1}$；$Y=\frac1{(s+1)(s+3)}=\frac{1/2}{s+1}-\frac{1/2}{s+3}$。<span class="ans">$y(t)=\frac12 e^{-t}-\frac12 e^{-3t}$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 2（19-20 八）$y''+2y'+y=1,\ y(0)=y'(0)=0$。</div>
+    <div class="sol">$Y=\frac1{s(s+1)^2}$；$\operatorname{Res}[0]=1$，$\operatorname{Res}[-1]-t e^{-t}-e^{-t}$。<span class="ans">$y(t)=1-(t+1)e^{-t}$</span></div>
+  </div>
+  <div class="ex">
+    <div class="q">例 3（25-26 八）$y''+4y'+3y=1,\ y(0)=0,\ y'(0)=1$。</div>
+    <div class="sol">$s^2Y-1+4sY+3Y=\frac1s$；$Y=\frac{s+1}{s(s+1)(s+3)}=\frac{1}{s(s+3)}=\frac{1/3}{s}-\frac{1/3}{s+3}$。<span class="ans">$y(t)=\frac13-\frac13 e^{-3t}$</span></div>
+  </div>
+</section>
+
+<p style="text-align:center;color:#8a8f98;font-size:13px;margin-top:8px;">本手册覆盖 6 套期末真题全部考点，公式与例题均可回溯「依据试卷 + 题号」核对。</p>
+
+</div>
+</body>
+</html>

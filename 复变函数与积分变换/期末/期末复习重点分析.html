@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复变函数期末复习重点分析</title>
+<style>
+  :root{
+    --must:#d64545; --key:#e8871e; --normal:#2f80ed; --skip:#8a8f98;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e6e9f0; --ink:#1f2733; --sub:#5a6577;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.65;font-size:15px;}
+  .wrap{max-width:1060px;margin:0 auto;padding:24px 18px 60px;}
+  header{background:linear-gradient(135deg,#2b3a55,#1f2733);color:#fff;border-radius:14px;padding:30px 28px;margin-bottom:20px;}
+  header h1{margin:0 0 8px;font-size:26px;}
+  header p{margin:0;color:#c7d0dd;font-size:14px;}
+  .tag{display:inline-block;background:rgba(255,255,255,.15);border-radius:20px;padding:2px 12px;font-size:12.5px;margin-right:8px;margin-top:8px;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px;}
+  h2{font-size:20px;margin:2px 0 14px;padding-left:12px;border-left:5px solid #2b3a55;}
+  h3{font-size:16px;margin:16px 0 8px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:center;}
+  th{background:#eef1f7;color:#2b3a55;font-weight:600;}
+  td.l,th.l{text-align:left;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .y{color:#128753;font-weight:600;}
+  .n{color:#c3c8d2;}
+  .badge{display:inline-block;color:#fff;border-radius:4px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap;}
+  .b-must{background:var(--must);} .b-key{background:var(--key);} .b-normal{background:var(--normal);} .b-skip{background:var(--skip);}
+  .st{color:#e8871e;letter-spacing:1px;}
+  .gr{color:#8a8f98;}
+  ul,ol{margin:8px 0;padding-left:22px;}
+  li{margin:4px 0;}
+  .note{background:#fff8ec;border:1px solid #f2dfb8;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#7a5b1e;}
+  .cite{color:var(--sub);font-size:12.5px;}
+  .pct{color:var(--sub);}
+  .legend{font-size:13px;color:var(--sub);}
+  .kd{font-weight:600;}
+  @media print{ body{background:#fff;} .wrap{max-width:none;padding:0;} section{border:none;page-break-inside:avoid;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>复变函数与积分变换 · 期末复习重点分析</h1>
+  <p>基于贵校近年 6 套期末真题（2019—2026 学年）逐题统计 | 结论均标注依据试卷</p>
+  <div>
+    <span class="tag">试卷类别：复变函数与积分变换</span>
+    <span class="tag">样本：6 套期末试题</span>
+    <span class="tag">生成日期：2026-11-29</span>
+  </div>
+</header>
+
+<!-- 一、样本与结构 -->
+<section>
+  <h2>一、样本范围与试卷结构</h2>
+  <h3>1.1 采用的 6 套试题（代号）</h3>
+  <table>
+    <tr><th class="l">代号</th><th class="l">试卷</th><th class="l">对应文件</th></tr>
+    <tr><td><b>19-20</b></td><td class="l">2019—2020 学年第 1 学期 A 卷</td><td class="l">19-20-1-试题.pdf</td></tr>
+    <tr><td><b>20-21</b></td><td class="l">2020—2021 学年第 1 学期 A 卷</td><td class="l">2020-2021-1复变函数(A).pdf</td></tr>
+    <tr><td><b>23-24B</b></td><td class="l">2023—2024 学年第 1 学期 B 卷</td><td class="l">23-24-1-试题.pdf</td></tr>
+    <tr><td><b>23-24A</b></td><td class="l">2023—2024 学年第 1 学期 A 卷</td><td class="l">2023-2024-1-复变函数-试卷A.pdf</td></tr>
+    <tr><td><b>24-25</b></td><td class="l">2024—2025 学年第 1 学期 A 卷（白羽）</td><td class="l">2024-2025-1…试题-白羽.pdf</td></tr>
+    <tr><td><b>25-26</b></td><td class="l">2025—2026 学年第 1 学期 A 卷（白羽）</td><td class="l">2025-2026-1…试题-白羽.pdf</td></tr>
+  </table>
+  <p class="legend">说明：<b>23-24 学年同时有 A 卷和 B 卷</b>，两套结构一致、题目不同，均计入统计。「PDF Gallery_20261128」为该批试卷的图片合订本，内容与上述一致，不另计。</p>
+
+  <h3>1.2 六套试卷题型结构高度统一（满分 100）</h3>
+  <table>
+    <tr><th class="l">题号</th><th class="l">题型</th><th>分值</th><th class="l">说明</th></tr>
+    <tr><td class="l">一</td><td class="l">填空题</td><td>15</td><td class="l">5 题 × 3 分；主考复数运算、对数、级数、积分</td></tr>
+    <tr><td class="l">二</td><td class="l">选择题</td><td>15</td><td class="l">5 题 × 3 分；主考解析函数概念、奇点、收敛域</td></tr>
+    <tr><td class="l">三</td><td class="l">判断可导/解析 或 判断极限</td><td>6–8</td><td class="l">C-R 方程 或 极限不存在证明</td></tr>
+    <tr><td class="l">四</td><td class="l">调和函数求解析函数</td><td>6–8</td><td class="l">由 u/v 求 f(z)，并满足初值</td></tr>
+    <tr><td class="l">五</td><td class="l">求留数</td><td>5–8</td><td class="l">23-24A 卷并入积分题</td></tr>
+    <tr><td class="l">六</td><td class="l">计算积分（5 小题）</td><td>25–30</td><td class="l">Cauchy 公式 / 高阶导数 / 路径 / 留数定理 / 广义积分</td></tr>
+    <tr><td class="l">七</td><td class="l">级数展开（3 小题）</td><td>15–18</td><td class="l">泰勒 + 洛朗（两个圆环域）</td></tr>
+    <tr><td class="l">八/九</td><td class="l">拉普拉斯变换解微分方程</td><td>6–9</td><td class="l">二阶常系数，带初值，固定套路</td></tr>
+  </table>
+  <p class="note"><b>核心结论：</b>六套卷题型几乎逐题对应、考点高度重复 —— 这意味着「必考」考点极其明确，真题的复习价值极高。</p>
+</section>
+
+<!-- 二、频次总览 -->
+<section>
+  <h2>二、知识点出现频次总览（核心证据）</h2>
+  <p class="legend">√ = 当年考到；— = 未单独考到。末列「出现」为该考点在 6 套卷中出现次数。</p>
+  <table>
+    <tr><th class="l">知识点</th><th>19-20</th><th>20-21</th><th>23-24B</th><th>23-24A</th><th>24-25</th><th>25-26</th><th>出现</th></tr>
+    <tr><td class="l kd">复数三角/指数形式互化</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">复数的幂·开方·主值</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">复对数 Ln（主值/多值）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">解析函数概念与性质</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">级数敛散/收敛半径/收敛域</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">调和函数求解析函数（大题四）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">复积分·Cauchy 公式/高阶导数</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">复积分·路径积分（沿曲线）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">复积分·留数定理（封闭曲线）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">广义积分（留数法求实积分）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">泰勒级数展开</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">洛朗级数展开</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l kd">拉普拉斯变换解微分方程</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td><b>6/6</b></td></tr>
+    <tr><td class="l">留数单独计算（大题五）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="n">—</td><td class="y">√</td><td class="y">√</td><td><b>5/6</b></td></tr>
+    <tr><td class="l">复数几何（旋转/曲线/区域）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="n">—</td><td class="y">√</td><td><b>5/6</b></td></tr>
+    <tr><td class="l">C-R 方程判断可导/解析（大题三）</td><td class="n">—</td><td class="y">√</td><td class="y">√</td><td class="n">—</td><td class="y">√</td><td class="y">√</td><td><b>4/6</b></td></tr>
+    <tr><td class="l">奇点类型判定（可去/极点/本性）</td><td class="y">√</td><td class="n">—</td><td class="y">√</td><td class="n">—</td><td class="y">√</td><td class="y">√</td><td><b>4/6</b></td></tr>
+    <tr><td class="l">复函数/复数列极限</td><td class="y">√</td><td class="n">—</td><td class="y">√</td><td class="y">√</td><td class="n">—</td><td class="n">—</td><td><b>3/6</b></td></tr>
+    <tr><td class="l">原函数存在条件</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">√</td><td class="n">—</td><td class="n">—</td><td>1/6</td></tr>
+    <tr><td class="l">函数连续的充要条件</td><td class="n">—</td><td class="y">√</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td>1/6</td></tr>
+    <tr><td class="l">初等函数幂级数展开式正误判</td><td class="n">—</td><td class="y">√</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td>1/6</td></tr>
+  </table>
+</section>
+
+<!-- 三、重要级划分 -->
+<section>
+  <h2>三、重要级划分与复习优先级</h2>
+
+  <h3><span class="badge b-must">必考 ★★★</span> 6/6 套全考，第一优先级</h3>
+  <ul>
+    <li><b>复数三角/指数形式互化</b> — 依据：19-20 填1、20-21 填1、23-24A 填1、24-25 填1、25-26 填1</li>
+    <li><b>幂·开方·主值</b> — 依据：19-20 填2、20-21 填3、23-24B 填2、24-25 填2/3、25-26 填2/3</li>
+    <li><b>复对数 Ln</b> — 依据：19-20 填3、23-24B 填3、23-24A 填2；选择 20-21/24-25/25-26 均涉多值</li>
+    <li><b>解析函数概念与性质</b> — 依据：各套选择（可导≠解析、解析区域、sin/e^z 周期、|sin z|≤1 不成立）</li>
+    <li><b>级数敛散性/收敛半径/收敛域</b> — 依据：各套填空第 5 题 + 选择（Abel 定理、条件/绝对收敛）</li>
+    <li><b>调和函数求解析函数</b> — 依据：六套大题四全考</li>
+    <li><b>复积分全套</b>（Cauchy、高阶导数、路径、留数定理、广义积分）— 依据：六套大题六全考</li>
+    <li><b>泰勒 + 洛朗展开</b> — 依据：六套大题七全考</li>
+    <li><b>拉普拉斯变换解微分方程</b> — 依据：六套最后一题全考</li>
+  </ul>
+
+  <h3><span class="badge b-key">高频重点 ★★</span> 4~5/6 套，第二优先级</h3>
+  <ul>
+    <li><b>留数单独计算</b> — 依据：19-20 五、20-21 六、23-24B 五、24-25 五、25-26 五（23-24A 在积分中用到）</li>
+    <li><b>C-R 方程判断可导/解析</b> — 依据：20-21 三、23-24B 三、24-25 三、25-26 三</li>
+    <li><b>奇点类型判定</b> — 依据：19-20 选4、23-24B 选3、24-25 选3、25-26 选3</li>
+    <li><b>复数几何（旋转/伸缩/曲线区域）</b> — 依据：19-20 选3、20-21 选1+填2、23-24B 选1、23-24A 选1、25-26 选1</li>
+  </ul>
+
+  <h3><span class="badge b-normal">一般考点 ★</span> ≤3/6 套，第三优先级</h3>
+  <ul>
+    <li><b>复函数/复数列极限</b> — 依据：19-20 三、23-24B 填1、23-24A 填5+三</li>
+  </ul>
+
+  <h3><span class="badge b-skip">可掠过</span> 1/6 套，优先级最低</h3>
+  <ul>
+    <li><b>原函数存在条件</b> — 依据：仅 23-24A 选3</li>
+    <li><b>连续的充要条件</b> — 依据：仅 20-21 选2</li>
+    <li><b>初等函数级数展开式正误判断</b> — 依据：仅 20-21 选5</li>
+  </ul>
+</section>
+
+<!-- 四、难度与用时 -->
+<section>
+  <h2>四、各知识点难度、建议用时与依据</h2>
+  <p class="legend">难度 1~5：★越多越难。用时为「从掌握到熟练并能独立解题」的预估。</p>
+  <table>
+    <tr><th class="l">知识点</th><th>重要级</th><th>难度</th><th>用时</th><th class="l">考察形式 · 依据试卷（例题号）</th></tr>
+    <tr><td class="l kd">复数三角/指数形式互化</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★☆☆☆</span></td><td>1.5 h</td><td class="l">填空：19-20 填1、20-21 填1、23-24A 填1、24-25 填1、25-26 填1</td></tr>
+    <tr><td class="l kd">幂·开方·主值</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★☆☆☆</span></td><td>1.5 h</td><td class="l">填空：19-20 填2、20-21 填3、23-24B 填2、24-25 填2/3、25-26 填2/3</td></tr>
+    <tr><td class="l kd">复对数 Ln</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★☆☆☆</span></td><td>1 h</td><td class="l">填空：19-20 填3、23-24B 填3、23-24A 填2；选择涉「多值」</td></tr>
+    <tr><td class="l kd">解析函数概念与性质</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★☆☆☆</span></td><td>2 h</td><td class="l">选择：各套（可导/解析关系、解析区域、周期/多值）</td></tr>
+    <tr><td class="l kd">级数敛散/收敛半径/收敛域</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★☆☆☆</span></td><td>1.5 h</td><td class="l">填空/选择：各套（如 24-25 填5、25-26 填5）</td></tr>
+    <tr><td class="l kd">调和函数求解析函数</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★★☆☆</span></td><td>3 h</td><td class="l">大题四：19-20(u=x³-3xy²)、20-21(u=y/(x²+y²))、23-24B、23-24A、24-25、25-26(v=y³-3x²y)</td></tr>
+    <tr><td class="l kd">Cauchy 积分公式/高阶导数</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★★☆☆</span></td><td>2.5 h</td><td class="l">大题六(1)(2)：六套全考（如 cos z/(z-a)³ 型）</td></tr>
+    <tr><td class="l kd">路径积分（沿曲线）</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★☆☆☆</span></td><td>1.5 h</td><td class="l">大题六(3)：六套全考（沿 y=x² 或 y=x 从 0 到 1+i）</td></tr>
+    <tr><td class="l kd">留数定理（封闭曲线）</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★★★☆</span></td><td>3 h</td><td class="l">大题六(4)：六套全考（如 ∫1/(z⁶+5)、∫e^z/(1+z)）</td></tr>
+    <tr><td class="l kd">广义积分（留数法）</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★★★☆</span></td><td>3 h</td><td class="l">大题六(5)：六套全考（∫sin x/x(x²+1)、∫cos mx/(x²+1)、∫cos x/(x²+4x+5)）</td></tr>
+    <tr><td class="l kd">泰勒级数展开</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★★☆☆</span></td><td>2.5 h</td><td class="l">大题七(1)：六套全考（在 z=0 或 z=1 处）</td></tr>
+    <tr><td class="l kd">洛朗级数展开</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★★★☆</span></td><td>3.5 h</td><td class="l">大题七(2)(3)：六套全考（圆环 0&lt;|z-1|&lt;1 与 1&lt;|z|&lt;∞）</td></tr>
+    <tr><td class="l kd">拉普拉斯变换解方程</td><td><span class="badge b-must">必考</span></td><td><span class="st">★★★☆☆</span></td><td>3 h</td><td class="l">最后一题：六套全考（y''+ay'+by=g(t)，带初值；部分分式+留数反演）</td></tr>
+    <tr><td class="l kd">C-R 方程判断可导/解析</td><td><span class="badge b-key">重点</span></td><td><span class="st">★★★☆☆</span></td><td>2.5 h</td><td class="l">大题三：20-21、23-24B、24-25、25-26</td></tr>
+    <tr><td class="l kd">留数单独计算</td><td><span class="badge b-key">重点</span></td><td><span class="st">★★★☆☆</span></td><td>2.5 h</td><td class="l">大题五：19-20(1/[z(z+2)²])、20-21((e^z-1)/z⁴)、23-24B、24-25、25-26</td></tr>
+    <tr><td class="l kd">奇点类型判定</td><td><span class="badge b-key">重点</span></td><td><span class="st">★★★☆☆</span></td><td>2 h</td><td class="l">选择：19-20 选4、23-24B 选3、24-25 选3、25-26 选3</td></tr>
+    <tr><td class="l kd">复数几何（旋转/曲线/区域）</td><td><span class="badge b-key">重点</span></td><td><span class="st">★★☆☆☆</span></td><td>1 h</td><td class="l">选择/填空：19-20 选3、20-21 选1+填2、23-24B 选1、23-24A 选1、25-26 选1</td></tr>
+    <tr><td class="l kd">复函数/复数列极限</td><td><span class="badge b-normal">一般</span></td><td><span class="st">★★☆☆☆</span></td><td>1 h</td><td class="l">大题三/填空：19-20 三、23-24B 填1、23-24A 填5+三</td></tr>
+    <tr><td class="l kd">原函数/连续/级数式正误</td><td><span class="badge b-skip">可略</span></td><td><span class="st">★☆☆☆☆</span></td><td>0.5 h</td><td class="l">单选：23-24A 选3、20-21 选2、20-21 选5</td></tr>
+  </table>
+</section>
+
+<!-- 五、复习顺序 -->
+<section>
+  <h2>五、推荐复习先后顺序（按「性价比 + 依赖关系」排）</h2>
+  <table>
+    <tr><th>顺序</th><th class="l">内容</th><th>用时</th><th class="l">理由</th></tr>
+    <tr><td>1</td><td class="l kd">复数运算基础（三角/指数/幂/根/对数）</td><td>4 h</td><td class="l">填空送分题，必考，先拿稳基础分</td></tr>
+    <tr><td>2</td><td class="l kd">解析函数概念 + C-R 方程</td><td>4 h</td><td class="l">选择与大题三的基础，承上启下</td></tr>
+    <tr><td>3</td><td class="l kd">调和函数求解析函数</td><td>3 h</td><td class="l">大题四固定套路，套 C-R 公式即可</td></tr>
+    <tr><td>4</td><td class="l kd">级数敛散性与收敛半径</td><td>1.5 h</td><td class="l">填空/选择高频，独立易得分</td></tr>
+    <tr><td>5</td><td class="l kd">泰勒 / 洛朗展开</td><td>6 h</td><td class="l">大题七为主，洛朗是难点，需多练两个圆环</td></tr>
+    <tr><td>6</td><td class="l kd">留数 + 奇点类型</td><td>4.5 h</td><td class="l">衔接积分与级数，大题五+选择</td></tr>
+    <tr><td>7</td><td class="l kd">复积分计算（Cauchy/高阶/路径/留数定理）</td><td>7 h</td><td class="l">分值最高(25–30 分)、最综合，重点突破</td></tr>
+    <tr><td>8</td><td class="l kd">广义积分（留数法）</td><td>3 h</td><td class="l">每年 1 题 5 分，套路固定，背模板</td></tr>
+    <tr><td>9</td><td class="l kd">拉普拉斯变换解微分方程</td><td>3 h</td><td class="l">独立模块，最后单独攻，套路极固定</td></tr>
+  </table>
+  <p class="note"><b>时间合计：</b>全面复习约 <b>36 小时</b>；若时间紧，<b>抓「必考 + 重点」大题（四、六、七、八）可压缩到 15~20 小时</b>。</p>
+</section>
+
+<!-- 六、提示 -->
+<section>
+  <h2>六、备考与易错提示</h2>
+  <ul>
+    <li><b>六套卷题型逐题对应</b>，建议按「一题一类」横向刷题：把六套卷的同一题位放在一起集中训练。</li>
+    <li><b>大题四 + 六 + 七 + 八 ≈ 55 分</b>，抓牢这三块即稳过。拉普拉斯题（8 分左右）每年必考且套路固定，务必拿满。</li>
+    <li><b>概念题四大陷阱</b>（反复考）：①可导 ≠ 解析（可导是解析的必要条件）；②|sin z| ≤ 1 在复平面不成立；③Ln 是多值函数（主值 Ln 才单值）；④e^z、cos z 是周期函数（周期 2πi / 2π）。</li>
+    <li><b>收敛域题高频</b>：级数「在 z₀ 收敛 → 在更近圆内的点」用 Abel 定理；条件收敛 vs 绝对收敛要分清。</li>
+    <li><b>广义积分模板</b>：上半平面找奇点 → 留数求 ∫f e^{iz} → 取实/虚部 + 奇偶性折半。</li>
+    <li><b>白羽卷（24-25、25-26）与 20-21、23-24 高度同源</b>，同一题型反复重考，把近年真题吃透即可命中大部分考点。</li>
+  </ul>
+</section>
+
+<p class="cite">本报告由 6 套期末试题逐题统计生成；全部结论均以「依据试卷/题号」标注，可回溯核对。</p>
+
+</div>
+</body>
+</html>
